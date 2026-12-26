@@ -1,555 +1,324 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>PRS GAME</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منوی بازی</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Tahoma, "Segoe UI", sans-serif;
-}
+        body {
+            min-height: 100vh;
+            background: #1a0a0a;
+            background: radial-gradient(circle at 20% 20%, #3a1a1a 0%, #1a0f0f 60%, #0d0808 100%);
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
 
-body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    background: #101010;
-}
+        /* پس‌زمینه متحرک */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(circle at 50% 50%, rgba(220, 60, 60, 0.12), transparent 60%);
+            animation: rotateBg 20s linear infinite;
+            pointer-events: none;
+        }
 
-/* BACKGROUND */
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
 
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 18% 18%, #351515 0%, transparent 42%),
-        radial-gradient(ellipse at 85% 82%, #291010 0%, transparent 46%),
-        #101010;
-}
+        /* ذرات شناور */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
 
-.glow {
-    position: absolute;
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: .23;
-    animation: drift 14s ease-in-out infinite alternate;
-}
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 80, 80, 0.6);
+            box-shadow: 0 0 12px rgba(255, 80, 80, 0.9);
+            animation: floatParticle linear infinite;
+        }
 
-.glow.one {
-    background: #e32636;
-    top: -150px;
-    left: -120px;
-}
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-120vh) translateX(40px) scale(0.3);
+                opacity: 0;
+            }
+        }
 
-.glow.two {
-    background: #8f101b;
-    bottom: -170px;
-    right: -100px;
-    animation-delay: -6s;
-}
+        /* پروفایل بالا سمت راست */
+        .profile-box {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 80, 80, 0.25);
+            animation: slideIn 0.8s ease;
+            z-index: 10;
+        }
 
-@keyframes drift {
-    to {
-        transform: translate(130px, 90px) scale(1.35);
-    }
-}
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
 
-/* PARTICLES */
+        .profile-name {
+            font-size: 14px;
+            font-weight: 600;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #ffd6d6;
+        }
 
-#particles {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    overflow: hidden;
-}
+        /* نمایش سکه بالا سمت چپ */
+        .coin-box {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 80, 80, 0.12);
+            padding: 8px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 80, 80, 0.4);
+            color: #ffb3b3;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+            animation: slideInLeft 0.8s ease;
+        }
 
-.particle {
-    position: absolute;
-    border-radius: 50%;
-    background: #ff6666;
-    box-shadow: 0 0 10px #ff3333;
-    animation: rise linear infinite;
-}
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
 
-@keyframes rise {
-    0% {
-        transform: translateY(20px);
-        opacity: 0;
-    }
-    15% {
-        opacity: .8;
-    }
-    100% {
-        transform: translateY(-110vh);
-        opacity: 0;
-    }
-}
+        /* دکمه ماموریت‌ها زیر پروفایل */
+        .mission-btn {
+            position: absolute;
+            top: 90px;
+            right: 20px;
+            background: rgba(255, 80, 80, 0.15);
+            border: 1px solid rgba(255, 80, 80, 0.5);
+            color: #ffb3b3;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+            z-index: 10;
+            animation: slideIn 0.9s ease;
+        }
 
-/* COINS */
+        .mission-btn:hover {
+            background: rgba(255, 80, 80, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 80, 80, 0.4);
+        }
 
-.coin-box {
-    position: absolute;
-    top: 18px;
-    left: 16px;
-    z-index: 5;
-    direction: ltr;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 13px;
-    border: 1px solid rgba(255,95,95,.28);
-    border-radius: 30px;
-    background: rgba(28,28,28,.78);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 5px 24px rgba(0,0,0,.25);
-}
+        .mission-btn:active {
+            transform: scale(0.95);
+        }
 
-.coin-icon {
-    font-size: 20px;
-    animation: coinSpin 4s infinite linear;
-}
+        /* دکمه‌های اصلی وسط */
+        .main-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            z-index: 5;
+        }
 
-@keyframes coinSpin {
-    0%, 90%, 100% {
-        transform: rotateY(0deg);
-    }
-    45% {
-        transform: rotateY(180deg);
-    }
-}
+        .play-btn {
+            padding: 22px 48px;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ff5a5a, #c40000);
+            color: #fff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(255, 60, 60, 0.5);
+            transition: all 0.3s;
+            animation: bounceBtn 2.5s ease-in-out infinite;
+        }
 
-.coin-count {
-    color: #ffd18a;
-    font-size: 14px;
-    font-weight: bold;
-}
+        @keyframes bounceBtn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
 
-/* PROFILE */
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 3s infinite;
+        }
 
-.profile-box {
-    position: absolute;
-    top: 18px;
-    right: 16px;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 12px 7px 7px;
-    max-width: min(62vw, 240px);
-    border-radius: 40px;
-    border: 1px solid rgba(255,90,90,.28);
-    background: rgba(28,28,28,.78);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 5px 24px rgba(0,0,0,.25);
-}
+        @keyframes shine {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
 
-.profile-info {
-    min-width: 0;
-}
+        .play-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(255, 60, 60, 0.7);
+        }
 
-.profile-name {
-    max-width: 145px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 12px;
-    font-weight: bold;
-}
+        .play-btn:active {
+            transform: scale(0.97);
+        }
 
-.profile-status {
-    margin-top: 4px;
-    color: #ff7777;
-    font-size: 10px;
-}
+        .friend-btn {
+            padding: 18px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 80, 80, 0.3);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #ffd6d6;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
 
-.avatar {
-    width: 43px;
-    height: 43px;
-    flex: 0 0 43px;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 2px solid #ef5555;
-    color: white;
-    font-weight: bold;
-    background: linear-gradient(135deg,#f35b5b,#790d16);
-    box-shadow: 0 0 13px rgba(255,50,50,.24);
-}
+        .friend-btn:hover {
+            background: rgba(255, 80, 80, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
 
-.avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+        .friend-btn:active {
+            transform: scale(0.96);
+        }
 
-/* MISSIONS */
+        /* عنوان بالا */
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 130px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 80, 80, 0.6);
+            animation: fadeIn 1s ease;
+            z-index: 10;
+        }
 
-.mission {
-    position: absolute;
-    top: 78px;
-    right: 25px;
-    z-index: 5;
-    border: 1px solid rgba(255,90,90,.3);
-    border-radius: 18px;
-    background: rgba(100,20,25,.45);
-    color: #ffdada;
-    padding: 7px 13px;
-    font-size: 11px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.mission:active {
-    transform: scale(.96);
-    background: rgba(150,25,35,.6);
-}
-
-/* MAIN MENU */
-
-.menu {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    animation: appear .7s ease both;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.brand {
-    color: #ff6262;
-    font-size: 29px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-shadow: 0 0 22px rgba(255,45,45,.45);
-}
-
-.subtitle {
-    color: #929292;
-    font-size: 12px;
-    margin-top: -8px;
-    margin-bottom: 10px;
-}
-
-/* BUTTONS */
-
-button {
-    -webkit-tap-highlight-color: transparent;
-}
-
-.play, .friends {
-    width: min(250px, 82vw);
-    border-radius: 15px;
-    cursor: pointer;
-    transition: transform .2s, box-shadow .2s;
-}
-
-.play {
-    position: relative;
-    overflow: hidden;
-    padding: 18px 20px;
-    border: 1px solid #ff8a8a;
-    color: #fff;
-    font-size: 17px;
-    font-weight: 800;
-    background: linear-gradient(135deg,#ff5b5b,#bd101d 75%);
-    box-shadow: 0 0 22px rgba(220,25,35,.3);
-    animation: pulse 2.4s ease-in-out infinite;
-}
-
-.play::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -130%;
-    width: 65%;
-    height: 100%;
-    transform: skewX(-25deg);
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.35),
-        transparent
-    );
-    animation: shine 3.5s infinite;
-}
-
-@keyframes shine {
-    0%,35% {
-        left: -130%;
-    }
-    75%,100% {
-        left: 150%;
-    }
-}
-
-@keyframes pulse {
-    0%,100% {
-        box-shadow: 0 0 14px rgba(220,25,35,.24);
-    }
-    50% {
-        box-shadow: 0 0 30px rgba(255,35,45,.48);
-    }
-}
-
-.friends {
-    padding: 16px 20px;
-    border: 1px solid rgba(255,255,255,.14);
-    color: #eee;
-    font-size: 14px;
-    background: rgba(255,255,255,.075);
-    backdrop-filter: blur(10px);
-}
-
-.play:active, .friends:active {
-    transform: scale(.97);
-}
-
-.friends:active {
-    background: rgba(255,255,255,.14);
-}
-
-/* FOOTER */
-
-.footer {
-    position: absolute;
-    bottom: 16px;
-    z-index: 3;
-    color: #666;
-    font-size: 9px;
-    letter-spacing: 2px;
-    direction: ltr;
-}
-
-/* MOBILE */
-
-@media (max-width: 390px) {
-    .coin-box {
-        top: 13px;
-        left: 10px;
-        padding: 8px 10px;
-    }
-
-    .profile-box {
-        top: 13px;
-        right: 10px;
-    }
-
-    .mission {
-        top: 72px;
-        right: 18px;
-    }
-
-    .brand {
-        font-size: 25px;
-    }
-}
-</style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="background">
-    <div class="glow one"></div>
-    <div class="glow two"></div>
-</div>
+    <div class="title">🎮 بازی سرگرمی</div>
 
-<div id="particles"></div>
-
-<!-- COINS -->
-
-<div class="coin-box">
-    <span class="coin-icon">🪙</span>
-    <span class="coin-count" id="coinCount">0</span>
-</div>
-
-<!-- PROFILE -->
-
-<div class="profile-box">
-
-    <div class="profile-info">
-        <div class="profile-name" id="profileName">
-            کاربر تلگرام
-        </div>
-
-        <div class="profile-status">
-            ● پروفایل تلگرام
-        </div>
+    <!-- نمایش سکه بالا سمت چپ -->
+    <div class="coin-box">
+        <span>🪙</span>
+        <span id="coinCount">0</span>
     </div>
 
-    <div class="avatar" id="profileAvatar">
-        👤
+    <!-- پروفایل بالا سمت راست (فقط اسم) -->
+    <div class="profile-box">
+        <div class="profile-name" id="profileName">کاربر</div>
     </div>
 
-</div>
+    <!-- دکمه ماموریت‌ها -->
+    <button class="mission-btn" onclick="goMissions()">🏆 ماموریت‌ها</button>
 
-<!-- MISSIONS -->
-
-<button class="mission" onclick="sendAction('missions')">
-    🏆 ماموریت‌ها
-</button>
-
-<!-- MAIN MENU -->
-
-<main class="menu">
-
-    <div class="brand">PRS GAME</div>
-
-    <div class="subtitle">
-        به دنیای بازی خوش آمدی
+    <!-- دکمه‌های وسط -->
+    <div class="main-buttons">
+        <button class="play-btn" onclick="startGame()">🎮 شروع بازی</button>
+        <button class="friend-btn" onclick="playWithFriends()">👥 بازی با دوستان</button>
     </div>
 
-    <button class="play" onclick="sendAction('start_game')">
-        🎮 شروع بازی
-    </button>
+    <!-- ذرات شناور -->
+    <div class="particles" id="particles"></div>
 
-    <button class="friends" onclick="sendAction('play_with_friends')">
-        👥 بازی با دوستان
-    </button>
-
-</main>
-
-<div class="footer">
-    PRS GAME • VERSION 1.0
-</div>
-
-<script>
-
-(function () {
-
-    const tg = window.Telegram && window.Telegram.WebApp;
-
-    if (tg) {
+    <script>
+        const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
-    }
 
-    // TELEGRAM PROFILE
+        const user = tg.initDataUnsafe?.user || {};
+        const name = user.first_name || "کاربر";
 
-    const user = tg && tg.initDataUnsafe
-        ? tg.initDataUnsafe.user
-        : null;
+        document.getElementById("profileName").textContent = name;
 
-    const nameEl = document.getElementById('profileName');
-    const avatarEl = document.getElementById('profileAvatar');
-
-    if (user) {
-
-        const fullName = [
-            user.first_name,
-            user.last_name
-        ].filter(Boolean).join(' ').trim();
-
-        nameEl.textContent = fullName || 'کاربر تلگرام';
-
-        if (user.photo_url) {
-
-            const img = document.createElement('img');
-
-            img.src = user.photo_url;
-            img.alt = 'عکس پروفایل';
-
-            img.onerror = function () {
-                avatarEl.textContent =
-                    (fullName || '👤').charAt(0);
-            };
-
-            avatarEl.replaceChildren(img);
-
-        } else {
-
-            avatarEl.textContent =
-                (fullName || '👤').charAt(0);
-
+        const particlesContainer = document.getElementById("particles");
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement("div");
+            p.classList.add("particle");
+            p.style.left = Math.random() * 100 + "%";
+            p.style.bottom = Math.random() * 100 + "%";
+            p.style.animationDuration = (5 + Math.random() * 10) + "s";
+            p.style.animationDelay = Math.random() * 5 + "s";
+            p.style.width = p.style.height = (3 + Math.random() * 5) + "px";
+            particlesContainer.appendChild(p);
         }
 
-    } else {
-
-        nameEl.textContent = 'پیش‌نمایش وب';
-        avatarEl.textContent = '👤';
-
-    }
-
-    // PARTICLES
-
-    const particles = document.getElementById('particles');
-
-    for (let i = 0; i < 38; i++) {
-
-        const p = document.createElement('span');
-
-        p.className = 'particle';
-
-        const size = 2 + Math.random() * 3;
-
-        p.style.width = size + 'px';
-        p.style.height = size + 'px';
-
-        p.style.left = Math.random() * 100 + '%';
-        p.style.top = (35 + Math.random() * 75) + '%';
-
-        p.style.animationDuration =
-            (7 + Math.random() * 10) + 's';
-
-        p.style.animationDelay =
-            (-Math.random() * 12) + 's';
-
-        particles.appendChild(p);
-
-    }
-
-    // BUTTON ACTIONS
-
-    window.sendAction = function (action) {
-
-        if (tg && tg.sendData) {
-
-            tg.sendData(JSON.stringify({
-                action: action
-            }));
-
-        } else {
-
-            alert('برای استفاده از دکمه‌ها، منو را از داخل تلگرام باز کن.');
-
+        function startGame() {
+            tg.sendData(JSON.stringify({ action: "start_game" }));
+            tg.close();
         }
 
-    };
+        function playWithFriends() {
+            tg.sendData(JSON.stringify({ action: "play_with_friends" }));
+            tg.close();
+        }
 
-})();
-
-</script>
+        function goMissions() {
+            tg.sendData(JSON.stringify({ action: "missions" }));
+            tg.close();
+        }
+    </script>
 
 </body>
 </html>
