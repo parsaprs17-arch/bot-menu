@@ -6,16 +6,9 @@
     <title>منوی بازی</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body {
             min-height: 100vh;
-            background: #1a1a1f;
             background: radial-gradient(circle at 20% 20%, #2a2a35 0%, #1a1a1f 60%, #111114 100%);
             color: #fff;
             overflow: hidden;
@@ -25,54 +18,28 @@
             align-items: center;
             justify-content: center;
         }
-
-        /* پس‌زمینه متحرک */
         body::before {
             content: '';
             position: absolute;
             inset: -50%;
             background: radial-gradient(circle at 50% 50%, rgba(80, 200, 120, 0.08), transparent 60%);
             animation: rotateBg 20s linear infinite;
-            pointer-events: none;
         }
-
-        @keyframes rotateBg {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* ذرات شناور */
-        .particles {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
+        @keyframes rotateBg { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
         .particle {
             position: absolute;
-            width: 6px;
-            height: 6px;
             border-radius: 50%;
             background: rgba(80, 200, 120, 0.5);
             box-shadow: 0 0 12px rgba(80, 200, 120, 0.8);
             animation: floatParticle linear infinite;
         }
-
         @keyframes floatParticle {
-            0% {
-                transform: translateY(0) translateX(0) scale(1);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
             10% { opacity: 1; }
             90% { opacity: 1; }
-            100% {
-                transform: translateY(-120vh) translateX(40px) scale(0.3);
-                opacity: 0;
-            }
+            100% { transform: translateY(-120vh) translateX(40px) scale(0.3); opacity: 0; }
         }
-
-        /* پروفایل بالا سمت راست */
         .profile-box {
             position: absolute;
             top: 20px;
@@ -88,12 +55,10 @@
             animation: slideIn 0.8s ease;
             z-index: 10;
         }
-
         @keyframes slideIn {
             from { transform: translateX(100px); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
         }
-
         .profile-avatar {
             width: 48px;
             height: 48px;
@@ -106,20 +71,8 @@
             font-weight: bold;
             overflow: hidden;
             box-shadow: 0 0 20px rgba(80, 200, 120, 0.4);
-            animation: pulseAvatar 3s ease-in-out infinite;
         }
-
-        @keyframes pulseAvatar {
-            0%, 100% { box-shadow: 0 0 20px rgba(80, 200, 120, 0.4); }
-            50% { box-shadow: 0 0 30px rgba(80, 200, 120, 0.7); }
-        }
-
-        .profile-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .profile-name {
             font-size: 14px;
             font-weight: 600;
@@ -128,8 +81,6 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-
-        /* دکمه ماموریت‌ها زیر پروفایل */
         .mission-btn {
             position: absolute;
             top: 90px;
@@ -142,22 +93,9 @@
             font-size: 12px;
             cursor: pointer;
             backdrop-filter: blur(8px);
-            transition: all 0.3s;
             z-index: 10;
-            animation: slideIn 0.9s ease;
         }
-
-        .mission-btn:hover {
-            background: rgba(80, 200, 120, 0.25);
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(80, 200, 120, 0.4);
-        }
-
-        .mission-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* دکمه‌های اصلی وسط */
+        .mission-btn:hover { background: rgba(80, 200, 120, 0.25); transform: scale(1.05); }
         .main-buttons {
             display: flex;
             flex-direction: column;
@@ -165,15 +103,6 @@
             align-items: center;
             z-index: 5;
         }
-
-        .btn-row {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
         .play-btn {
             padding: 22px 48px;
             font-size: 20px;
@@ -186,41 +115,18 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 8px 30px rgba(127, 205, 174, 0.4);
-            transition: all 0.3s;
             animation: bounceBtn 2.5s ease-in-out infinite;
         }
-
-        @keyframes bounceBtn {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-
+        @keyframes bounceBtn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
         .play-btn::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
+            top: 0; left: -100%; width: 100%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
             animation: shine 3s infinite;
         }
-
-        @keyframes shine {
-            0% { left: -100%; }
-            50% { left: 100%; }
-            100% { left: 100%; }
-        }
-
-        .play-btn:hover {
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 12px 40px rgba(127, 205, 174, 0.6);
-        }
-
-        .play-btn:active {
-            transform: scale(0.97);
-        }
-
+        @keyframes shine { 0% { left: -100%; } 50% { left: 100%; } 100% { left: 100%; } }
+        .play-btn:hover { transform: translateY(-4px) scale(1.03); }
         .friend-btn {
             padding: 18px 30px;
             font-size: 16px;
@@ -231,20 +137,8 @@
             color: #e0e0e0;
             cursor: pointer;
             backdrop-filter: blur(10px);
-            transition: all 0.3s;
         }
-
-        .friend-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .friend-btn:active {
-            transform: scale(0.96);
-        }
-
-        /* عنوان بالا */
+        .friend-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-3px); }
         .title {
             position: absolute;
             top: 30px;
@@ -253,36 +147,21 @@
             font-weight: 800;
             color: #7fcdae;
             text-shadow: 0 0 20px rgba(127, 205, 174, 0.5);
-            animation: fadeIn 1s ease;
             z-index: 10;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-
     <div class="title">🎮 بازی سرگرمی</div>
-
-    <!-- پروفایل بالا سمت راست -->
     <div class="profile-box">
         <div class="profile-name" id="profileName">کاربر</div>
         <div class="profile-avatar" id="profileAvatar">👤</div>
     </div>
-
-    <!-- دکمه ماموریت‌ها -->
     <button class="mission-btn" onclick="goMissions()">🏆 ماموریت‌ها</button>
-
-    <!-- دکمه‌های وسط -->
     <div class="main-buttons">
         <button class="play-btn" onclick="startGame()">🎮 شروع بازی</button>
         <button class="friend-btn" onclick="playWithFriends()">👥 بازی با دوستان</button>
     </div>
-
-    <!-- ذرات شناور -->
     <div class="particles" id="particles"></div>
 
     <script>
@@ -290,7 +169,6 @@
         tg.ready();
         tg.expand();
 
-        // گرفتن اطلاعات کاربر
         const user = tg.initDataUnsafe?.user || {};
         const name = user.first_name || "کاربر";
         const photoUrl = user.photo_url;
@@ -304,7 +182,6 @@
             avatar.textContent = name.charAt(0).toUpperCase();
         }
 
-        // ساخت ذرات
         const particlesContainer = document.getElementById("particles");
         for (let i = 0; i < 40; i++) {
             const p = document.createElement("div");
@@ -317,22 +194,18 @@
             particlesContainer.appendChild(p);
         }
 
-        // دکمه‌ها
         function startGame() {
             tg.sendData(JSON.stringify({ action: "start_game" }));
             tg.close();
         }
-
         function playWithFriends() {
             tg.sendData(JSON.stringify({ action: "play_with_friends" }));
             tg.close();
         }
-
         function goMissions() {
             tg.sendData(JSON.stringify({ action: "missions" }));
             tg.close();
         }
     </script>
-
 </body>
 </html>
