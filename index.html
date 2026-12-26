@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Game Menu</title>
+<title>Prs Game</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -17,27 +17,26 @@
 }
 
 body {
+    width: 100%;
     min-height: 100vh;
-    background: #101214;
-    color: white;
     overflow: hidden;
+    background: #101010;
+    color: white;
     display: flex;
-    align-items: center;
     justify-content: center;
-    position: relative;
+    align-items: center;
 }
 
-/* Animated background */
+/* BACKGROUND */
 
 .background {
     position: fixed;
     inset: 0;
-    overflow: hidden;
-    z-index: 0;
     background:
-        radial-gradient(ellipse at 20% 20%, #303638 0%, transparent 45%),
-        radial-gradient(ellipse at 80% 80%, #252b2d 0%, transparent 45%),
-        #101214;
+        radial-gradient(circle at 20% 20%, #351313, transparent 45%),
+        radial-gradient(circle at 80% 80%, #281010, transparent 50%),
+        #101010;
+    z-index: 0;
 }
 
 .glow {
@@ -45,30 +44,31 @@ body {
     width: 350px;
     height: 350px;
     border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.17;
-    animation: glowMove 12s ease-in-out infinite alternate;
+    filter: blur(110px);
+    opacity: .2;
+    animation: moveGlow 12s infinite alternate ease-in-out;
 }
 
 .glow.one {
-    background: #a5f3c5;
-    top: -150px;
+    background: #ff2525;
+    top: -160px;
     left: -100px;
 }
 
 .glow.two {
-    background: #829c91;
-    bottom: -150px;
+    background: #a00000;
+    bottom: -160px;
     right: -100px;
     animation-delay: -5s;
 }
 
-@keyframes glowMove {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(150px, 100px) scale(1.4); }
+@keyframes moveGlow {
+    to {
+        transform: translate(150px, 100px) scale(1.4);
+    }
 }
 
-/* Particles */
+/* PARTICLES */
 
 .particles {
     position: fixed;
@@ -79,27 +79,71 @@ body {
 
 .particle {
     position: absolute;
-    width: 3px;
-    height: 3px;
     border-radius: 50%;
-    background: #b9f5d1;
-    box-shadow: 0 0 12px #9fffc2;
-    animation: particleFloat linear infinite;
+    background: #ff5555;
+    box-shadow: 0 0 12px #ff2525;
+    animation: floatParticle linear infinite;
 }
 
-@keyframes particleFloat {
+@keyframes floatParticle {
     0% {
-        transform: translateY(20px);
+        transform: translateY(30px);
         opacity: 0;
     }
-    20% { opacity: 0.8; }
+    20% { opacity: .8; }
     100% {
         transform: translateY(-110vh);
         opacity: 0;
     }
 }
 
-/* Profile */
+/* COINS */
+
+.coin-box {
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,90,90,.3);
+    border-radius: 30px;
+    backdrop-filter: blur(15px);
+    animation: enterLeft .8s ease;
+}
+
+.coin-icon {
+    font-size: 22px;
+    filter: drop-shadow(0 0 7px #ffb52b);
+    animation: coinSpin 4s infinite linear;
+}
+
+@keyframes coinSpin {
+    0%, 90%, 100% { transform: rotateY(0deg); }
+    45% { transform: rotateY(180deg); }
+}
+
+.coin-count {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd18b;
+}
+
+@keyframes enterLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* PROFILE */
 
 .profile-box {
     position: absolute;
@@ -110,21 +154,21 @@ body {
     align-items: center;
     gap: 10px;
     padding: 8px 15px 8px 8px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,80,80,.3);
     border-radius: 50px;
     backdrop-filter: blur(15px);
-    animation: profileEnter 0.8s ease;
+    animation: enterRight .8s ease;
 }
 
-@keyframes profileEnter {
+@keyframes enterRight {
     from {
         opacity: 0;
-        transform: translateY(-25px);
+        transform: translateX(40px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
     }
 }
 
@@ -133,15 +177,14 @@ body {
     height: 46px;
     border-radius: 50%;
     overflow: hidden;
-    background: linear-gradient(135deg, #a5f3c5, #52685d);
+    background: linear-gradient(135deg,#ff5555,#720000);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 20px;
-    color: #101814;
     font-weight: bold;
-    border: 2px solid rgba(180,255,210,0.6);
-    box-shadow: 0 0 15px rgba(165,243,197,0.2);
+    border: 2px solid #ff6565;
+    box-shadow: 0 0 15px rgba(255,50,50,.3);
     flex-shrink: 0;
 }
 
@@ -154,48 +197,48 @@ body {
 .profile-info {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    max-width: 145px;
+    gap: 4px;
+    max-width: 125px;
 }
 
 .profile-name {
     font-size: 13px;
     font-weight: bold;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .profile-status {
     font-size: 10px;
-    color: #9edbb5;
+    color: #ff7777;
 }
 
-/* Missions */
+/* MISSIONS */
 
 .mission-btn {
     position: absolute;
-    top: 91px;
+    top: 90px;
     right: 28px;
     z-index: 10;
     padding: 7px 15px;
     border-radius: 20px;
-    color: #d4e5dc;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.13);
+    color: #ffcccc;
+    background: rgba(255,50,50,.1);
+    border: 1px solid rgba(255,80,80,.3);
     font-size: 11px;
     cursor: pointer;
+    transition: .3s;
     backdrop-filter: blur(10px);
-    transition: 0.3s;
 }
 
 .mission-btn:hover {
-    background: rgba(165,243,197,0.15);
-    border-color: #a5f3c5;
+    background: rgba(255,40,40,.25);
+    box-shadow: 0 0 15px rgba(255,30,30,.3);
     transform: translateY(-3px);
 }
 
-/* Main */
+/* MAIN MENU */
 
 .main-content {
     position: relative;
@@ -206,10 +249,10 @@ body {
     gap: 19px;
     width: 100%;
     padding: 20px;
-    animation: contentEnter 1s ease;
+    animation: showContent 1s ease;
 }
 
-@keyframes contentEnter {
+@keyframes showContent {
     from {
         opacity: 0;
         transform: translateY(30px);
@@ -221,39 +264,37 @@ body {
 }
 
 .game-title {
-    font-size: 29px;
+    font-size: 30px;
     font-weight: 900;
-    letter-spacing: 1px;
-    color: #e6f3eb;
-    text-shadow: 0 0 25px rgba(165,243,197,0.2);
+    color: #ff5555;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255,30,30,.5);
 }
 
 .game-subtitle {
     font-size: 12px;
-    color: #858e89;
+    color: #999;
     margin-top: -10px;
     margin-bottom: 12px;
 }
 
-/* Play button */
+/* PLAY BUTTON */
 
 .play-btn {
     position: relative;
     width: 230px;
     padding: 20px;
-    border: 1px solid rgba(220,255,235,0.6);
+    border: 1px solid #ff8585;
     border-radius: 17px;
-    background: linear-gradient(135deg, #b8f5ce, #80dba5);
-    color: #14251b;
+    background: linear-gradient(135deg,#ff5555,#b90000);
+    color: white;
     font-size: 18px;
     font-weight: 900;
     cursor: pointer;
     overflow: hidden;
-    box-shadow:
-        0 0 20px rgba(165,243,197,0.25),
-        0 8px 30px rgba(0,0,0,0.3);
-    animation: playPulse 2.5s ease-in-out infinite;
-    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,30,30,.3);
+    animation: redPulse 2s infinite;
+    transition: .3s;
 }
 
 .play-btn::before {
@@ -266,7 +307,7 @@ body {
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(255,255,255,0.6),
+        rgba(255,255,255,.4),
         transparent
     );
     transform: skewX(-25deg);
@@ -274,16 +315,16 @@ body {
 }
 
 @keyframes shine {
-    0%, 35% { left: -120%; }
-    70%, 100% { left: 150%; }
+    0%,35% { left: -120%; }
+    75%,100% { left: 150%; }
 }
 
-@keyframes playPulse {
-    0%, 100% {
-        box-shadow: 0 0 15px rgba(165,243,197,0.2);
+@keyframes redPulse {
+    0%,100% {
+        box-shadow: 0 0 15px rgba(255,30,30,.25);
     }
     50% {
-        box-shadow: 0 0 35px rgba(165,243,197,0.45);
+        box-shadow: 0 0 35px rgba(255,30,30,.6);
     }
 }
 
@@ -291,47 +332,54 @@ body {
     transform: scale(1.06);
 }
 
-/* Friends button */
+/* FRIEND BUTTON */
 
 .friend-btn {
     width: 230px;
     padding: 17px;
     border-radius: 17px;
-    border: 1px solid rgba(255,255,255,0.13);
-    background: rgba(255,255,255,0.08);
-    color: #e1e5e2;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(255,255,255,.08);
+    color: #eee;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     backdrop-filter: blur(12px);
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .friend-btn:hover {
-    background: rgba(255,255,255,0.14);
+    background: rgba(255,255,255,.15);
     transform: translateY(-4px);
 }
 
-/* Bottom */
+/* FOOTER */
 
 .footer {
     position: absolute;
     bottom: 20px;
-    color: #666e69;
+    color: #666;
     font-size: 10px;
     z-index: 5;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
-@media(max-width: 400px) {
+/* MOBILE */
+
+@media(max-width:400px) {
     .profile-box {
-        top: 15px;
         right: 12px;
+        top: 15px;
+    }
+
+    .coin-box {
+        left: 12px;
+        top: 15px;
     }
 
     .mission-btn {
-        top: 84px;
         right: 20px;
+        top: 83px;
     }
 
     .game-title {
@@ -350,7 +398,14 @@ body {
 
 <div class="particles" id="particles"></div>
 
-<!-- Profile -->
+<!-- COIN BALANCE -->
+
+<div class="coin-box">
+    <span class="coin-icon">🪙</span>
+    <span class="coin-count" id="coinCount">0</span>
+</div>
+
+<!-- PROFILE -->
 
 <div class="profile-box">
 
@@ -365,17 +420,17 @@ body {
 
 </div>
 
-<!-- Missions -->
+<!-- MISSIONS -->
 
 <button class="mission-btn" onclick="goMissions()">
     🏆 ماموریت‌ها
 </button>
 
-<!-- Main Menu -->
+<!-- MAIN MENU -->
 
 <div class="main-content">
 
-    <div class="game-title">GAME ARENA</div>
+    <div class="game-title">PRS GAME</div>
 
     <div class="game-subtitle">
         به دنیای بازی خوش آمدی
@@ -392,7 +447,7 @@ body {
 </div>
 
 <div class="footer">
-    GAME ARENA • VERSION 1.0
+    PRS GAME • VERSION 1.0
 </div>
 
 <script>
@@ -402,7 +457,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-// Telegram Profile
+// TELEGRAM USER
 
 const user = tg.initDataUnsafe?.user;
 
@@ -426,16 +481,14 @@ if (user) {
         img.alt = "Profile";
 
         img.onerror = () => {
-            avatarEl.textContent =
-                (fullName.charAt(0) || "👤");
+            avatarEl.textContent = fullName.charAt(0) || "👤";
         };
 
         avatarEl.replaceChildren(img);
 
     } else {
 
-        avatarEl.textContent =
-            fullName.charAt(0) || "👤";
+        avatarEl.textContent = fullName.charAt(0) || "👤";
 
     }
 
@@ -446,9 +499,9 @@ if (user) {
 
 }
 
-// Particles Animation
+// PARTICLES
 
-const container = document.getElementById("particles");
+const particles = document.getElementById("particles");
 
 for (let i = 0; i < 45; i++) {
 
@@ -459,13 +512,13 @@ for (let i = 0; i < 45; i++) {
     p.style.top = Math.random() * 100 + "%";
     p.style.animationDuration = (5 + Math.random() * 12) + "s";
     p.style.animationDelay = Math.random() * 8 + "s";
-    p.style.opacity = Math.random();
+    p.style.width = p.style.height = (2 + Math.random() * 4) + "px";
 
-    container.appendChild(p);
+    particles.appendChild(p);
 
 }
 
-// Buttons
+// BUTTONS
 
 function startGame() {
     tg.sendData(JSON.stringify({
