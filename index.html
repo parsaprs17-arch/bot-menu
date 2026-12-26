@@ -151,6 +151,16 @@
             text-shadow: 0 0 20px rgba(255, 80, 80, 0.6);
             z-index: 10;
         }
+        .warning {
+            position: absolute;
+            bottom: 20px;
+            font-size: 12px;
+            color: #ffb3b3;
+            background: rgba(255, 80, 80, 0.1);
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 80, 80, 0.3);
+        }
     </style>
 </head>
 <body>
@@ -165,23 +175,34 @@
         <button class="friend-btn" onclick="playWithFriends()">👥 بازی با دوستان</button>
     </div>
     <div class="particles" id="particles"></div>
+    <div class="warning" id="warning">لطفاً این منو را از داخل تلگرام باز کنید تا نام و عکس شما نمایش داده شود.</div>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
 
-        const user = tg.initDataUnsafe?.user || {};
-        const name = user.first_name || "کاربر";
-        const photoUrl = user.photo_url;
+        // دریافت داده از پارامتر URL (از ربات پایتون)
+        const urlParams = new URLSearchParams(window.location.search);
+        const userName = urlParams.get("name") || "کاربر";
+        const userUsername = urlParams.get("username") || "";
+        const userPhoto = urlParams.get("photo") || "";
 
-        document.getElementById("profileName").textContent = name;
+        const nameEl = document.getElementById("profileName");
+        const avatarEl = document.getElementById("profileAvatar");
 
-        const avatar = document.getElementById("profileAvatar");
-        if (photoUrl) {
-            avatar.innerHTML = `<img src="${photoUrl}" alt="avatar">`;
+        if (userName && userName !== "کاربر") {
+            nameEl.textContent = userUsername ? `${userName} (${userUsername})` : userName;
+            if (userPhoto) {
+                avatarEl.innerHTML = `<img src="${userPhoto}" alt="avatar">`;
+            } else {
+                avatarEl.textContent = userName.charAt(0).toUpperCase();
+            }
+            document.getElementById("warning").style.display = "none";
         } else {
-            avatar.textContent = name.charAt(0).toUpperCase();
+            nameEl.textContent = "کاربر";
+            avatarEl.textContent = "👤";
+            document.getElementById("warning").style.display = "block";
         }
 
         const particlesContainer = document.getElementById("particles");
