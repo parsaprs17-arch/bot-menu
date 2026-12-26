@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Prs Game</title>
-
+<meta name="theme-color" content="#101010">
+<title>PRS GAME</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -13,18 +13,19 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-family: Tahoma, "Segoe UI", sans-serif;
 }
 
 body {
-    width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
-    background: #101010;
-    color: white;
+    position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: #101010;
 }
 
 /* BACKGROUND */
@@ -32,65 +33,69 @@ body {
 .background {
     position: fixed;
     inset: 0;
-    background:
-        radial-gradient(circle at 20% 20%, #351313, transparent 45%),
-        radial-gradient(circle at 80% 80%, #281010, transparent 50%),
-        #101010;
     z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 18% 18%, #351515 0%, transparent 42%),
+        radial-gradient(ellipse at 85% 82%, #291010 0%, transparent 46%),
+        #101010;
 }
 
 .glow {
     position: absolute;
-    width: 350px;
-    height: 350px;
+    width: 320px;
+    height: 320px;
     border-radius: 50%;
-    filter: blur(110px);
-    opacity: .2;
-    animation: moveGlow 12s infinite alternate ease-in-out;
+    filter: blur(100px);
+    opacity: .23;
+    animation: drift 14s ease-in-out infinite alternate;
 }
 
 .glow.one {
-    background: #ff2525;
-    top: -160px;
-    left: -100px;
+    background: #e32636;
+    top: -150px;
+    left: -120px;
 }
 
 .glow.two {
-    background: #a00000;
-    bottom: -160px;
+    background: #8f101b;
+    bottom: -170px;
     right: -100px;
-    animation-delay: -5s;
+    animation-delay: -6s;
 }
 
-@keyframes moveGlow {
+@keyframes drift {
     to {
-        transform: translate(150px, 100px) scale(1.4);
+        transform: translate(130px, 90px) scale(1.35);
     }
 }
 
 /* PARTICLES */
 
-.particles {
+#particles {
     position: fixed;
     inset: 0;
-    pointer-events: none;
     z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
 }
 
 .particle {
     position: absolute;
     border-radius: 50%;
-    background: #ff5555;
-    box-shadow: 0 0 12px #ff2525;
-    animation: floatParticle linear infinite;
+    background: #ff6666;
+    box-shadow: 0 0 10px #ff3333;
+    animation: rise linear infinite;
 }
 
-@keyframes floatParticle {
+@keyframes rise {
     0% {
-        transform: translateY(30px);
+        transform: translateY(20px);
         opacity: 0;
     }
-    20% { opacity: .8; }
+    15% {
+        opacity: .8;
+    }
     100% {
         transform: translateY(-110vh);
         opacity: 0;
@@ -101,161 +106,140 @@ body {
 
 .coin-box {
     position: absolute;
-    top: 22px;
-    left: 20px;
-    z-index: 10;
+    top: 18px;
+    left: 16px;
+    z-index: 5;
+    direction: ltr;
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px 15px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,90,90,.3);
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255,95,95,.28);
     border-radius: 30px;
-    backdrop-filter: blur(15px);
-    animation: enterLeft .8s ease;
+    background: rgba(28,28,28,.78);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 24px rgba(0,0,0,.25);
 }
 
 .coin-icon {
-    font-size: 22px;
-    filter: drop-shadow(0 0 7px #ffb52b);
+    font-size: 20px;
     animation: coinSpin 4s infinite linear;
 }
 
 @keyframes coinSpin {
-    0%, 90%, 100% { transform: rotateY(0deg); }
-    45% { transform: rotateY(180deg); }
+    0%, 90%, 100% {
+        transform: rotateY(0deg);
+    }
+    45% {
+        transform: rotateY(180deg);
+    }
 }
 
 .coin-count {
+    color: #ffd18a;
     font-size: 14px;
     font-weight: bold;
-    color: #ffd18b;
-}
-
-@keyframes enterLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
 }
 
 /* PROFILE */
 
 .profile-box {
     position: absolute;
-    top: 22px;
-    right: 20px;
-    z-index: 10;
+    top: 18px;
+    right: 16px;
+    z-index: 5;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 8px 15px 8px 8px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,80,80,.3);
-    border-radius: 50px;
-    backdrop-filter: blur(15px);
-    animation: enterRight .8s ease;
+    gap: 9px;
+    padding: 7px 12px 7px 7px;
+    max-width: min(62vw, 240px);
+    border-radius: 40px;
+    border: 1px solid rgba(255,90,90,.28);
+    background: rgba(28,28,28,.78);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 24px rgba(0,0,0,.25);
 }
 
-@keyframes enterRight {
-    from {
-        opacity: 0;
-        transform: translateX(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.profile-info {
+    min-width: 0;
 }
 
-.profile-avatar {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+.profile-name {
+    max-width: 145px;
     overflow: hidden;
-    background: linear-gradient(135deg,#ff5555,#720000);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
     font-weight: bold;
-    border: 2px solid #ff6565;
-    box-shadow: 0 0 15px rgba(255,50,50,.3);
-    flex-shrink: 0;
 }
 
-.profile-avatar img {
+.profile-status {
+    margin-top: 4px;
+    color: #ff7777;
+    font-size: 10px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid #ef5555;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(135deg,#f35b5b,#790d16);
+    box-shadow: 0 0 13px rgba(255,50,50,.24);
+}
+
+.avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.profile-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-width: 125px;
-}
-
-.profile-name {
-    font-size: 13px;
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.profile-status {
-    font-size: 10px;
-    color: #ff7777;
-}
-
 /* MISSIONS */
 
-.mission-btn {
+.mission {
     position: absolute;
-    top: 90px;
-    right: 28px;
-    z-index: 10;
-    padding: 7px 15px;
-    border-radius: 20px;
-    color: #ffcccc;
-    background: rgba(255,50,50,.1);
-    border: 1px solid rgba(255,80,80,.3);
+    top: 78px;
+    right: 25px;
+    z-index: 5;
+    border: 1px solid rgba(255,90,90,.3);
+    border-radius: 18px;
+    background: rgba(100,20,25,.45);
+    color: #ffdada;
+    padding: 7px 13px;
     font-size: 11px;
     cursor: pointer;
-    transition: .3s;
-    backdrop-filter: blur(10px);
+    transition: .2s;
 }
 
-.mission-btn:hover {
-    background: rgba(255,40,40,.25);
-    box-shadow: 0 0 15px rgba(255,30,30,.3);
-    transform: translateY(-3px);
+.mission:active {
+    transform: scale(.96);
+    background: rgba(150,25,35,.6);
 }
 
 /* MAIN MENU */
 
-.main-content {
+.menu {
     position: relative;
-    z-index: 5;
+    z-index: 3;
+    width: 100%;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 19px;
-    width: 100%;
-    padding: 20px;
-    animation: showContent 1s ease;
+    gap: 16px;
+    animation: appear .7s ease both;
 }
 
-@keyframes showContent {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
@@ -263,126 +247,131 @@ body {
     }
 }
 
-.game-title {
-    font-size: 30px;
+.brand {
+    color: #ff6262;
+    font-size: 29px;
     font-weight: 900;
-    color: #ff5555;
     letter-spacing: 2px;
-    text-shadow: 0 0 20px rgba(255,30,30,.5);
+    text-shadow: 0 0 22px rgba(255,45,45,.45);
 }
 
-.game-subtitle {
+.subtitle {
+    color: #929292;
     font-size: 12px;
-    color: #999;
-    margin-top: -10px;
-    margin-bottom: 12px;
+    margin-top: -8px;
+    margin-bottom: 10px;
 }
 
-/* PLAY BUTTON */
+/* BUTTONS */
 
-.play-btn {
-    position: relative;
-    width: 230px;
-    padding: 20px;
-    border: 1px solid #ff8585;
-    border-radius: 17px;
-    background: linear-gradient(135deg,#ff5555,#b90000);
-    color: white;
-    font-size: 18px;
-    font-weight: 900;
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.play, .friends {
+    width: min(250px, 82vw);
+    border-radius: 15px;
     cursor: pointer;
-    overflow: hidden;
-    box-shadow: 0 0 20px rgba(255,30,30,.3);
-    animation: redPulse 2s infinite;
-    transition: .3s;
+    transition: transform .2s, box-shadow .2s;
 }
 
-.play-btn::before {
+.play {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 20px;
+    border: 1px solid #ff8a8a;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    background: linear-gradient(135deg,#ff5b5b,#bd101d 75%);
+    box-shadow: 0 0 22px rgba(220,25,35,.3);
+    animation: pulse 2.4s ease-in-out infinite;
+}
+
+.play::after {
     content: "";
     position: absolute;
     top: 0;
-    left: -120%;
-    width: 70%;
+    left: -130%;
+    width: 65%;
     height: 100%;
+    transform: skewX(-25deg);
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(255,255,255,.4),
+        rgba(255,255,255,.35),
         transparent
     );
-    transform: skewX(-25deg);
-    animation: shine 3s infinite;
+    animation: shine 3.5s infinite;
 }
 
 @keyframes shine {
-    0%,35% { left: -120%; }
-    75%,100% { left: 150%; }
+    0%,35% {
+        left: -130%;
+    }
+    75%,100% {
+        left: 150%;
+    }
 }
 
-@keyframes redPulse {
+@keyframes pulse {
     0%,100% {
-        box-shadow: 0 0 15px rgba(255,30,30,.25);
+        box-shadow: 0 0 14px rgba(220,25,35,.24);
     }
     50% {
-        box-shadow: 0 0 35px rgba(255,30,30,.6);
+        box-shadow: 0 0 30px rgba(255,35,45,.48);
     }
 }
 
-.play-btn:hover {
-    transform: scale(1.06);
-}
-
-/* FRIEND BUTTON */
-
-.friend-btn {
-    width: 230px;
-    padding: 17px;
-    border-radius: 17px;
-    border: 1px solid rgba(255,255,255,.13);
-    background: rgba(255,255,255,.08);
+.friends {
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,.14);
     color: #eee;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    backdrop-filter: blur(12px);
-    transition: .3s;
+    font-size: 14px;
+    background: rgba(255,255,255,.075);
+    backdrop-filter: blur(10px);
 }
 
-.friend-btn:hover {
-    background: rgba(255,255,255,.15);
-    transform: translateY(-4px);
+.play:active, .friends:active {
+    transform: scale(.97);
+}
+
+.friends:active {
+    background: rgba(255,255,255,.14);
 }
 
 /* FOOTER */
 
 .footer {
     position: absolute;
-    bottom: 20px;
+    bottom: 16px;
+    z-index: 3;
     color: #666;
-    font-size: 10px;
-    z-index: 5;
+    font-size: 9px;
     letter-spacing: 2px;
+    direction: ltr;
 }
 
 /* MOBILE */
 
-@media(max-width:400px) {
-    .profile-box {
-        right: 12px;
-        top: 15px;
-    }
-
+@media (max-width: 390px) {
     .coin-box {
-        left: 12px;
-        top: 15px;
+        top: 13px;
+        left: 10px;
+        padding: 8px 10px;
     }
 
-    .mission-btn {
-        right: 20px;
-        top: 83px;
+    .profile-box {
+        top: 13px;
+        right: 10px;
     }
 
-    .game-title {
+    .mission {
+        top: 72px;
+        right: 18px;
+    }
+
+    .brand {
         font-size: 25px;
     }
 }
@@ -396,9 +385,9 @@ body {
     <div class="glow two"></div>
 </div>
 
-<div class="particles" id="particles"></div>
+<div id="particles"></div>
 
-<!-- COIN BALANCE -->
+<!-- COINS -->
 
 <div class="coin-box">
     <span class="coin-icon">🪙</span>
@@ -410,11 +399,16 @@ body {
 <div class="profile-box">
 
     <div class="profile-info">
-        <div class="profile-name" id="profileName">در حال بارگذاری...</div>
-        <div class="profile-status">● آنلاین</div>
+        <div class="profile-name" id="profileName">
+            کاربر تلگرام
+        </div>
+
+        <div class="profile-status">
+            ● پروفایل تلگرام
+        </div>
     </div>
 
-    <div class="profile-avatar" id="profileAvatar">
+    <div class="avatar" id="profileAvatar">
         👤
     </div>
 
@@ -422,29 +416,29 @@ body {
 
 <!-- MISSIONS -->
 
-<button class="mission-btn" onclick="goMissions()">
+<button class="mission" onclick="sendAction('missions')">
     🏆 ماموریت‌ها
 </button>
 
 <!-- MAIN MENU -->
 
-<div class="main-content">
+<main class="menu">
 
-    <div class="game-title">PRS GAME</div>
+    <div class="brand">PRS GAME</div>
 
-    <div class="game-subtitle">
+    <div class="subtitle">
         به دنیای بازی خوش آمدی
     </div>
 
-    <button class="play-btn" onclick="startGame()">
+    <button class="play" onclick="sendAction('start_game')">
         🎮 شروع بازی
     </button>
 
-    <button class="friend-btn" onclick="playWithFriends()">
+    <button class="friends" onclick="sendAction('play_with_friends')">
         👥 بازی با دوستان
     </button>
 
-</div>
+</main>
 
 <div class="footer">
     PRS GAME • VERSION 1.0
@@ -452,91 +446,108 @@ body {
 
 <script>
 
-const tg = window.Telegram.WebApp;
+(function () {
 
-tg.ready();
-tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp;
 
-// TELEGRAM USER
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
 
-const user = tg.initDataUnsafe?.user;
+    // TELEGRAM PROFILE
 
-const nameEl = document.getElementById("profileName");
-const avatarEl = document.getElementById("profileAvatar");
+    const user = tg && tg.initDataUnsafe
+        ? tg.initDataUnsafe.user
+        : null;
 
-if (user) {
+    const nameEl = document.getElementById('profileName');
+    const avatarEl = document.getElementById('profileAvatar');
 
-    const fullName = [
-        user.first_name,
-        user.last_name
-    ].filter(Boolean).join(" ");
+    if (user) {
 
-    nameEl.textContent = fullName || "کاربر";
+        const fullName = [
+            user.first_name,
+            user.last_name
+        ].filter(Boolean).join(' ').trim();
 
-    if (user.photo_url) {
+        nameEl.textContent = fullName || 'کاربر تلگرام';
 
-        const img = document.createElement("img");
+        if (user.photo_url) {
 
-        img.src = user.photo_url;
-        img.alt = "Profile";
+            const img = document.createElement('img');
 
-        img.onerror = () => {
-            avatarEl.textContent = fullName.charAt(0) || "👤";
-        };
+            img.src = user.photo_url;
+            img.alt = 'عکس پروفایل';
 
-        avatarEl.replaceChildren(img);
+            img.onerror = function () {
+                avatarEl.textContent =
+                    (fullName || '👤').charAt(0);
+            };
+
+            avatarEl.replaceChildren(img);
+
+        } else {
+
+            avatarEl.textContent =
+                (fullName || '👤').charAt(0);
+
+        }
 
     } else {
 
-        avatarEl.textContent = fullName.charAt(0) || "👤";
+        nameEl.textContent = 'پیش‌نمایش وب';
+        avatarEl.textContent = '👤';
 
     }
 
-} else {
+    // PARTICLES
 
-    nameEl.textContent = "کاربر";
-    avatarEl.textContent = "👤";
+    const particles = document.getElementById('particles');
 
-}
+    for (let i = 0; i < 38; i++) {
 
-// PARTICLES
+        const p = document.createElement('span');
 
-const particles = document.getElementById("particles");
+        p.className = 'particle';
 
-for (let i = 0; i < 45; i++) {
+        const size = 2 + Math.random() * 3;
 
-    const p = document.createElement("div");
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
 
-    p.className = "particle";
-    p.style.left = Math.random() * 100 + "%";
-    p.style.top = Math.random() * 100 + "%";
-    p.style.animationDuration = (5 + Math.random() * 12) + "s";
-    p.style.animationDelay = Math.random() * 8 + "s";
-    p.style.width = p.style.height = (2 + Math.random() * 4) + "px";
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = (35 + Math.random() * 75) + '%';
 
-    particles.appendChild(p);
+        p.style.animationDuration =
+            (7 + Math.random() * 10) + 's';
 
-}
+        p.style.animationDelay =
+            (-Math.random() * 12) + 's';
 
-// BUTTONS
+        particles.appendChild(p);
 
-function startGame() {
-    tg.sendData(JSON.stringify({
-        action: "start_game"
-    }));
-}
+    }
 
-function playWithFriends() {
-    tg.sendData(JSON.stringify({
-        action: "play_with_friends"
-    }));
-}
+    // BUTTON ACTIONS
 
-function goMissions() {
-    tg.sendData(JSON.stringify({
-        action: "missions"
-    }));
-}
+    window.sendAction = function (action) {
+
+        if (tg && tg.sendData) {
+
+            tg.sendData(JSON.stringify({
+                action: action
+            }));
+
+        } else {
+
+            alert('برای استفاده از دکمه‌ها، منو را از داخل تلگرام باز کن.');
+
+        }
+
+    };
+
+})();
 
 </script>
 
