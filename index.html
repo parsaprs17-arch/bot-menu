@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ربات بازی</title>
+    <title>Menu</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,7 +15,6 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(160deg, #050b1f 0%, #0a1a45 45%, #0f2b6b 100%);
             font-family: 'Segoe UI', Tahoma, sans-serif;
             display: flex;
             flex-direction: column;
@@ -23,38 +23,18 @@
             position: relative;
             overflow: hidden;
             color: #fff;
+            /* انیمیشن رنگ بک‌گراند */
+            animation: bgColorPulse 8s ease-in-out infinite;
         }
 
-        /* ===== انیمیشن جدید: نوارهای مورب نورانی ===== */
-        .bg-animation {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .light-line {
-            position: absolute;
-            top: -50%;
-            width: 2px;
-            height: 200%;
-            background: linear-gradient(to bottom, transparent, rgba(80, 140, 255, 0.45), transparent);
-            transform: rotate(25deg);
-            animation: lineMove 9s linear infinite;
-        }
-
-        .light-line:nth-child(1) { left: 8%;  animation-delay: 0s;   animation-duration: 10s; }
-        .light-line:nth-child(2) { left: 22%; animation-delay: 2s;   animation-duration: 12s; }
-        .light-line:nth-child(3) { left: 38%; animation-delay: 4s;   animation-duration: 9s;  }
-        .light-line:nth-child(4) { left: 54%; animation-delay: 1s;   animation-duration: 11s; }
-        .light-line:nth-child(5) { left: 70%; animation-delay: 3s;   animation-duration: 13s; }
-        .light-line:nth-child(6) { left: 86%; animation-delay: 5s;   animation-duration: 10s; }
-
-        @keyframes lineMove {
-            0%   { transform: translateX(0) rotate(25deg); opacity: 0.1; }
-            50%  { opacity: 0.9; }
-            100% { transform: translateX(140px) rotate(25deg); opacity: 0.1; }
+        /* ===== انیمیشن بک‌گراند: آبی تیره که آروم روشن‌تر می‌شه ===== */
+        @keyframes bgColorPulse {
+            0%, 100% {
+                background: linear-gradient(160deg, #020617 0%, #071330 50%, #0a1f4d 100%);
+            }
+            50% {
+                background: linear-gradient(160deg, #06112b 0%, #0d2461 50%, #14357a 100%);
+            }
         }
 
         /* ===== نوار بالا ===== */
@@ -144,14 +124,29 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 22px;
+            gap: 26px;
             padding: 0 30px;
         }
 
+        /* عنوان Menu با فونت انگلیسی خفن */
         .game-title {
-            font-size: 28px;
-            font-weight: 800;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 46px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff, #6fa8ff, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleShine 3s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(90, 160, 255, 0.55));
+        }
+
+        @keyframes titleShine {
+            0%   { background-position: 0% center; }
+            100% { background-position: 200% center; }
         }
 
         .buttons-row {
@@ -161,32 +156,32 @@
             justify-content: center;
         }
 
-        /* دکمه شروع بازی - قرمز */
+        /* دکمه شروع بازی - آبی */
         .btn-start {
             padding: 18px 44px;
             font-size: 20px;
             font-weight: 700;
             color: #fff;
-            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            background: linear-gradient(135deg, #2f7bff, #0a4bd6);
             border: none;
             border-radius: 16px;
             cursor: pointer;
-            box-shadow: 0 8px 30px rgba(231, 76, 60, 0.55);
+            box-shadow: 0 8px 30px rgba(30, 110, 255, 0.55);
             transition: all 0.3s ease;
             font-family: inherit;
-            animation: btnPulse 2s infinite;
+            animation: btnPulseBlue 2s infinite;
         }
 
-        @keyframes btnPulse {
-            0%, 100% { box-shadow: 0 8px 30px rgba(231, 76, 60, 0.55); }
-            50%      { box-shadow: 0 8px 50px rgba(231, 76, 60, 0.9); }
+        @keyframes btnPulseBlue {
+            0%, 100% { box-shadow: 0 8px 30px rgba(30, 110, 255, 0.55); }
+            50%      { box-shadow: 0 8px 50px rgba(60, 140, 255, 0.95); }
         }
 
         .btn-start:hover {
             transform: translateY(-3px) scale(1.02);
         }
 
-        /* دکمه بازی با دوستان */
+        /* دکمه بازی با دوستان - رنگ معمولی */
         .btn-friends {
             padding: 18px 36px;
             font-size: 18px;
@@ -208,7 +203,6 @@
 
         /* دکمه کازمتیک صورتی نئونی */
         .btn-cosmetic {
-            margin-top: 6px;
             padding: 14px 42px;
             font-size: 18px;
             font-weight: 700;
@@ -247,24 +241,14 @@
             .user-name { font-size: 12px; max-width: 90px; }
             .coin-icon { width: 22px; height: 22px; }
             .coin-count { font-size: 14px; }
+            .game-title { font-size: 34px; letter-spacing: 4px; }
             .btn-start { padding: 14px 30px; font-size: 17px; }
             .btn-friends { padding: 14px 26px; font-size: 15px; }
             .btn-cosmetic { padding: 12px 30px; font-size: 15px; }
-            .game-title { font-size: 22px; }
         }
     </style>
 </head>
 <body>
-
-    <!-- انیمیشن جدید: نوارهای مورب نورانی -->
-    <div class="bg-animation">
-        <div class="light-line"></div>
-        <div class="light-line"></div>
-        <div class="light-line"></div>
-        <div class="light-line"></div>
-        <div class="light-line"></div>
-        <div class="light-line"></div>
-    </div>
 
     <!-- نوار بالا -->
     <div class="top-bar">
@@ -281,7 +265,7 @@
 
     <!-- محتوای مرکزی -->
     <div class="center-content">
-        <div class="game-title">🎮 بازی را شروع کن</div>
+        <div class="game-title">Menu</div>
 
         <div class="buttons-row">
             <button class="btn-start" id="btnStart">شروع بازی</button>
